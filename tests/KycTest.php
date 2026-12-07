@@ -138,6 +138,19 @@ final class KycTest extends TestCase
         $this->assertSame(1, $u->kycLevel());
     }
 
+    public function test_otp_sms_per_hour_is_capped(): void
+    {
+        config(['kyc.otp.resend_after' => 0, 'kyc.otp.sends_per_hour' => 3]);
+        $u = $this->user();
+        $otp = $this->app->make(\KycIran\Services\OtpService::class);
+        for ($i = 0; $i < 3; $i++) {
+            $otp->send($u->id, '0912000000' . $i);
+        }
+        $this->assertCount(3, RecordingSms::$sent);
+        $this->expectException(KycException::class);
+        $otp->send($u->id, '09120000009');
+    }
+
     public function test_otp_attempts_are_limited(): void
     {
         $u = $this->user();

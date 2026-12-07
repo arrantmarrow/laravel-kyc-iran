@@ -48,6 +48,7 @@ return [
         'ttl' => 300,            // seconds
         'max_attempts' => 5,
         'resend_after' => 60,    // seconds
+        'sends_per_hour' => 5,   // SMS per user per hour (0 = unlimited)
         // If true, a mobile equal to the account mobile column needs no OTP (you already verified it at signup).
         'skip_if_account_mobile' => false,
     ],
