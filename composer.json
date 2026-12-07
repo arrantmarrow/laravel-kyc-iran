@@ -1,0 +1,42 @@
+{
+  "name": "arrantmarrow/laravel-kyc-iran",
+  "description": "KYC (identity verification) module for Laravel: national code + mobile OTP, bank card, profile, ID photo, selfie and video, in levels, with admin review, encrypted private storage, audit log and retention.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "laravel",
+    "kyc",
+    "iran",
+    "national-code"
+  ],
+  "require": {
+    "php": "^8.2",
+    "ext-fileinfo": "*",
+    "illuminate/support": "^11.0|^12.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^9.0|^10.0",
+    "phpunit/phpunit": "^10.5|^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "KycIran\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "KycIran\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "KycIran\\KycServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "minimum-stability": "stable"
+}
